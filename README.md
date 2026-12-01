@@ -37,7 +37,7 @@ Top-k sampling with k=1 reproduced greedy decoding. Increasing temperature with 
 
 ## Getting started
 
-Open [rnn_captioning.ipynb](rnn_captioning.ipynb) in Jupyter. CUDA is recommended. The experiment requires the companion modules `rnn_captioning.py`, `a5_helper.py`, `helpers_module/` and a trusted preprocessed COCO file at `datasets/coco.pt`. These companion files and data are not yet included.
+Open [rnn_captioning.ipynb](rnn_captioning.ipynb) in Jupyter. CUDA is recommended. The experiment requires the companion modules `rnn_captioning.py`, `a5_helper.py`, `helpers_module/` and a trusted preprocessed COCO file at `data/coco.pt` (legacy `datasets/coco.pt` is also supported). The Python companion modules are included. The trusted preprocessed dataset and trained weights are not included.
 
 ## Limitations and attribution
 
@@ -57,3 +57,6 @@ python -m pytest -q
 ```
 
 Tests check notebook syntax and selected model behavior; the full training runs are not part of the test suite.
+
+
+The manual RNN step passed a local CPU gradient comparison against PyTorch autograd. Full captioning training was not repeated. The unrelated university submission utility is intentionally omitted.
