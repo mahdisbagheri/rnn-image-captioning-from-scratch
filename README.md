@@ -1,13 +1,44 @@
-# RNN Image Captioning from Scratch
+# Image Captioning with a Vanilla RNN
 
-Image captioning with a pretrained RegNet visual encoder and manually implemented vanilla RNN decoder.
+An image-to-text pipeline combining a pretrained RegNet-X-400MF visual encoder with an explicitly implemented recurrent decoder in PyTorch.
 
-## Highlights
-- Explicit recurrent forward/backward operations and gradient checking.
-- Word embeddings, temporal softmax loss, greedy and top-k decoding.
-- Recorded maximum numerical gradient error: **1.989e-9**; final logged training loss: **0.2096**.
+## Architecture
 
-## Run
-The notebook requires `rnn_captioning.py`, `a5_helper.py`, `helpers_module/` and the trusted preprocessed COCO dataset in `datasets/coco.pt`. These companion files are not yet included in this repository. No BLEU or CIDEr benchmark was measured.
+`Image → RegNet features (400D) → Initial hidden state → RNN decoder → Vocabulary predictions`
 
-Adapted from course-provided starter material.
+- Manual single-step and sequence-level recurrent forward/backward passes.
+- Backpropagation through time, word embeddings and masked temporal softmax loss.
+- Numerical gradient checking against central differences and PyTorch autograd.
+- Greedy decoding and top-k sampling with adjustable temperature.
+
+## Dataset and training
+
+Preprocessed COCO subset with 112 × 112 RGB images, 864 vocabulary tokens and captions up to 17 tokens. Main training uses 10,000 draws with replacement, with 500 validation pairs.
+
+| Parameter | Value |
+|---|---|
+| Word embedding dimension | 256 |
+| Hidden dimension | 512 |
+| Learning rate | 0.001 |
+| Main training epochs | 60 |
+| Small-set overfit experiment | 50 examples, 80 epochs |
+
+## Experimental results
+
+| Verification / experiment | Recorded value |
+|---|---:|
+| Maximum single-step numerical gradient error | 1.989e-9 |
+| Maximum sequence backward error vs. autograd | 1.456e-16 |
+| Small-set final training loss | 0.2321 |
+| Main initial training loss | 48.1496 |
+| Main final training loss | 0.2096 |
+
+Top-k sampling with k=1 reproduced greedy decoding. Increasing temperature with k=5 increased diversity but sometimes reduced caption relevance.
+
+## Getting started
+
+Open [rnn_captioning.ipynb](rnn_captioning.ipynb) in Jupyter. CUDA is recommended. The experiment requires the companion modules `rnn_captioning.py`, `a5_helper.py`, `helpers_module/` and a trusted preprocessed COCO file at `datasets/coco.pt`. These companion files and data are not yet included.
+
+## Limitations and attribution
+
+Training loss and gradient checks do not establish caption generalization. No BLEU or CIDEr benchmark was measured. The visual backbone is pretrained, not trained from scratch. Adapted from academic starter code; dataset and starter-code redistribution rights should be verified.
