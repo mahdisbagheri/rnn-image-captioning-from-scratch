@@ -42,3 +42,18 @@ Open [rnn_captioning.ipynb](rnn_captioning.ipynb) in Jupyter. CUDA is recommende
 ## Limitations and attribution
 
 Training loss and gradient checks do not establish caption generalization. No BLEU or CIDEr benchmark was measured. The visual backbone is pretrained, not trained from scratch. Adapted from academic starter code; dataset and starter-code redistribution rights should be verified.
+
+## Recorded results visualization
+
+![Recorded experiment comparison](figures/recorded_results.svg)
+
+## Dataset configuration and validation checks
+
+Set `PROJECT_DATA_DIR` to the input directory (standard: `data/`). Run from the repository root.
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+Tests check notebook syntax and selected model behavior; the full training runs are not part of the test suite.
